@@ -129,6 +129,7 @@ export default function App() {
   const [rugId, setRugId] = useLocalStorage("catFocus_rug", "purple");
   const [shopTab, setShopTab] = React.useState("cats");
   const [collectTab, setCollectTab] = React.useState("cats");
+  const [settingsTab, setSettingsTab] = React.useState("general");
   const [customDuration, setCustomDuration] = React.useState("");
   const [task, setTask] = React.useState("");
   const [chatHistory, setChatHistory] = useLocalStorage("catFocus_chatHistory", []);
@@ -2043,7 +2044,10 @@ export default function App() {
                             ? "rgba(156, 204, 101, 0.45)"
                             : theme.surfaceBorder,
                         }}
-                        onClick={() => setModal("settings")}
+                        onClick={() => {
+                          setSettingsTab("ai");
+                          setModal("settings");
+                        }}
                       >
                         {language === "zh"
                           ? apiConfig.enabled
@@ -2434,61 +2438,153 @@ export default function App() {
                   </div>
                 )}
                 {modal === "settings" && (
-                  <div className={"space-y-6"}>
-                    <ApiSettings config={apiConfig} setConfig={setApiConfig} remember={rememberKey} setRemember={setRememberKey} language={language} />
-                    <div>
-                      <h3
-                        className={
-                          "font-hand text-xl mb-3 border-b-2 border-current inline-block"
-                        }
-                      >
-                        {text.theme}
-                      </h3>
-                      <div className={"flex gap-2"}>
-                        {Object.values(themes).map((item) => (
-                          <button
-                            onClick={() => setThemeId(item.id)}
-                            className={`w-10 h-10 rounded-full border-2 ${themeId === item.id ? "ring-2 ring-offset-2 ring-current" : ""}`}
+                  <div className={"space-y-4 font-hand"}>
+                    {/* Clean 3-tab native segmented control */}
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                        gap: "4px",
+                        padding: "4px",
+                        borderRadius: "9999px",
+                        background: "rgba(0, 0, 0, 0.16)",
+                        border: "1px solid rgba(255, 255, 255, 0.08)",
+                      }}
+                    >
+                      {[
+                        { key: "general", zh: "🎨 外观", en: "🎨 Look" },
+                        { key: "focus", zh: "⚙️ 专注", en: "⚙️ Focus" },
+                        { key: "ai", zh: "🤖 AI与数据", en: "🤖 AI & Data" },
+                      ].map((t) => (
+                        <button
+                          key={t.key}
+                          type={"button"}
+                          onClick={() => {
+                            hapticTap();
+                            setSettingsTab(t.key);
+                          }}
+                          className={"font-hand text-xs py-1.5 rounded-full transition-all"}
+                          style={{
+                            backgroundColor:
+                              settingsTab === t.key ? theme.accent : "transparent",
+                            color:
+                              settingsTab === t.key ? theme.accentText : theme.mutedText,
+                            fontWeight: settingsTab === t.key ? 700 : 400,
+                          }}
+                        >
+                          {language === "zh" ? t.zh : t.en}
+                        </button>
+                      ))}
+                    </div>
+
+                    {settingsTab === "general" && (
+                      <div className={"space-y-4"}>
+                        <div className={"cf-glass-card"} style={{ padding: "14px" }}>
+                          <div className={"text-xs opacity-70 mb-3"}>
+                            {text.theme}
+                          </div>
+                          <div
                             style={{
-                              backgroundColor: item.bg,
-                              borderColor: item.stroke,
+                              display: "grid",
+                              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                              gap: "8px",
                             }}
-                            key={item.id}
-                          />
-                        ))}
+                          >
+                            {[
+                              { id: "retro", zh: "橄榄纸", en: "Olive", bg: "#556B2F", dot: "#DCEDC8" },
+                              { id: "dark", zh: "静谧夜", en: "Night", bg: "#121212", dot: "#D4E157" },
+                              { id: "light", zh: "暖白纸", en: "Paper", bg: "#F0F0EB", dot: "#556B2F" },
+                            ].map((item) => {
+                              const active = themeId === item.id;
+                              return (
+                                <button
+                                  key={item.id}
+                                  type={"button"}
+                                  onClick={() => {
+                                    hapticTap();
+                                    setThemeId(item.id);
+                                  }}
+                                  className={"flex flex-col items-center gap-1.5 rounded-2xl active:scale-95 transition-transform"}
+                                  style={{
+                                    padding: "10px 6px",
+                                    backgroundColor: active
+                                      ? "rgba(255, 255, 255, 0.14)"
+                                      : "rgba(0, 0, 0, 0.08)",
+                                    border: active
+                                      ? "1.5px solid #9CCC65"
+                                      : "1px solid transparent",
+                                  }}
+                                >
+                                  <span
+                                    className={"rounded-full flex items-center justify-center"}
+                                    style={{
+                                      width: "30px",
+                                      height: "30px",
+                                      backgroundColor: item.bg,
+                                      border: "2px solid rgba(255,255,255,0.28)",
+                                    }}
+                                  >
+                                    <span
+                                      className={"rounded-full"}
+                                      style={{
+                                        width: "8px",
+                                        height: "8px",
+                                        backgroundColor: item.dot,
+                                      }}
+                                    />
+                                  </span>
+                                  <span className={"text-xs font-bold"}>
+                                    {language === "zh" ? item.zh : item.en}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        <div className={"cf-glass-card"} style={{ padding: "14px" }}>
+                          <div className={"text-xs opacity-70 mb-2.5"}>
+                            {text.language}
+                          </div>
+                          <div
+                            style={{
+                              display: "grid",
+                              gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                              gap: "8px",
+                            }}
+                          >
+                            {[
+                              { id: "zh", label: "简体中文" },
+                              { id: "en", label: "English" },
+                            ].map((lang) => (
+                              <button
+                                key={lang.id}
+                                type={"button"}
+                                onClick={() => {
+                                  hapticTap();
+                                  setLanguage(lang.id);
+                                }}
+                                className={"py-2 rounded-full text-sm font-bold active:scale-95 transition-transform"}
+                                style={{
+                                  backgroundColor:
+                                    language === lang.id
+                                      ? theme.accent
+                                      : "rgba(0, 0, 0, 0.1)",
+                                  color:
+                                    language === lang.id
+                                      ? theme.accentText
+                                      : theme.text,
+                                }}
+                              >
+                                {lang.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                    <div>
-                      <h3
-                        className={
-                          "font-hand text-xl mb-3 border-b-2 border-current inline-block"
-                        }
-                      >
-                        {text.language}
-                      </h3>
-                      <div className={"flex gap-4 font-hand text-lg"}>
-                        <button
-                          onClick={() => setLanguage("en")}
-                          className={
-                            language === "en" ? "underline" : "opacity-50"
-                          }
-                        >
-                          {"English"}
-                        </button>
-                        <button
-                          onClick={() => setLanguage("zh")}
-                          className={
-                            language === "zh" ? "underline" : "opacity-50"
-                          }
-                        >
-                          {"中文"}
-                        </button>
-                      </div>
-                    </div>
-                    <div>
-                      <h3 className={"font-hand text-sm opacity-70 mb-2.5 px-1"}>
-                        {language === "zh" ? "体验与提醒" : "Preferences"}
-                      </h3>
+                    )}
+
+                    {settingsTab === "focus" && (
                       <div className={"flex flex-col gap-2.5"}>
                         {[
                           {
@@ -2570,36 +2666,50 @@ export default function App() {
                           </button>
                         ))}
                       </div>
-                    </div>
-                    <div>
-                      <h3 className={"font-hand text-sm opacity-70 mb-2.5 px-1"}>
-                        {language === "zh" ? "本机数据与备份" : text.backup}
-                      </h3>
-                      <div className={"grid grid-cols-2 gap-2.5"}>
-                        <button
-                          type={"button"}
-                          onClick={exportBackup}
-                          className={"cf-glass-card flex items-center justify-center gap-2 py-3 font-hand text-sm font-bold active:scale-95 transition-transform"}
-                        >
-                          <Save size={16} /> {text.export}
-                        </button>
-                        <div className={"relative"}>
-                          <input
-                            type={"file"}
-                            accept={".json"}
-                            onChange={importBackup}
-                            ref={fileInput}
-                            className={"absolute inset-0 w-full h-full opacity-0 cursor-pointer"}
-                          />
-                          <button
-                            type={"button"}
-                            className={"cf-glass-card w-full flex items-center justify-center gap-2 py-3 font-hand text-sm font-bold active:scale-95 transition-transform"}
-                          >
-                            <Upload size={16} /> {text.import}
-                          </button>
+                    )}
+
+                    {settingsTab === "ai" && (
+                      <div className={"space-y-4"}>
+                        <ApiSettings
+                          config={apiConfig}
+                          setConfig={setApiConfig}
+                          remember={rememberKey}
+                          setRemember={setRememberKey}
+                          language={language}
+                        />
+                        <div className={"cf-glass-card"} style={{ padding: "14px" }}>
+                          <div className={"text-xs opacity-70 mb-2.5"}>
+                            {language === "zh" ? "本机数据与备份" : text.backup}
+                          </div>
+                          <div className={"grid grid-cols-2 gap-2.5"}>
+                            <button
+                              type={"button"}
+                              onClick={exportBackup}
+                              className={"flex items-center justify-center gap-2 py-2.5 rounded-full text-sm font-bold active:scale-95 transition-transform"}
+                              style={{ backgroundColor: "rgba(255,255,255,0.12)" }}
+                            >
+                              <Save size={15} /> {text.export}
+                            </button>
+                            <div className={"relative"}>
+                              <input
+                                type={"file"}
+                                accept={".json"}
+                                onChange={importBackup}
+                                ref={fileInput}
+                                className={"absolute inset-0 w-full h-full opacity-0 cursor-pointer"}
+                              />
+                              <button
+                                type={"button"}
+                                className={"w-full flex items-center justify-center gap-2 py-2.5 rounded-full text-sm font-bold active:scale-95 transition-transform"}
+                                style={{ backgroundColor: "rgba(255,255,255,0.12)" }}
+                              >
+                                <Upload size={15} /> {text.import}
+                              </button>
+                            </div>
+                          </div>
                         </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 )}
                 {modal === "timer" && (
