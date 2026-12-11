@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PurrSip</string>
+    <string name="title_activity_main">PurrSip</string>
+    <string name="widget_name">PurrSip Water &amp; Focus</string>
+    <string name="package_name">com.catfocus.app</string>
+    <string name="custom_url_scheme">com.catfocus.app</string>
+</resources>

@@ -7,7 +7,7 @@ export function completionUrl(value) {
   if (!url.pathname.endsWith('/chat/completions')) url.pathname += '/chat/completions';
   return url.href;
 }
-export async function requestCoach(config, task, minutes, language, signal) {
+export async function requestCoach(config, task, minutes, language, signal, context = {}) {
   const url = completionUrl(config.baseUrl);
   if (!config.model.trim()) throw Error('请填写模型名称 / Model required');
   const controller = new AbortController();
@@ -15,12 +15,25 @@ export async function requestCoach(config, task, minutes, language, signal) {
   if (signal?.aborted) cancel();
   signal?.addEventListener('abort', cancel, { once: true });
   const timeout = setTimeout(cancel, 45000);
+  const { history = [], todayMinutes = 0, streakDays = 0 } = context;
+  const recentHistory = history
+    .slice(-6)
+    .map((m) => ({ role: m.role === 'user' ? 'user' : 'assistant', content: String(m.text || '').slice(0, 600) }));
   try {
     const response = await fetch(url, {
       method: 'POST', redirect: 'error', signal: controller.signal,
       headers: { 'Content-Type': 'application/json', ...(config.apiKey.trim() ? { Authorization: 'Bearer ' + config.apiKey.trim() } : {}) },
       body: JSON.stringify({ model: config.model.trim(), stream: false, messages: [
-        { role: 'system', content: "You are a supportive, cute cat focus coach. Reply in " + (language === "zh" ? "Chinese" : "English") + ". Be brief (max 2 sentences), use cat puns or 'meow' sounds, and be motivating." },
+        {
+          role: 'system',
+          content:
+            `You are an adorable, playful, super supportive cat focus coach inside a cozy Pomodoro app. ` +
+            `Always reply in the same language the user writes in (default to ${language === "zh" ? "Chinese" : "English"} if ambiguous). ` +
+            `Use charming cat personality, playful actions (*catnap*, *purrs*, *轻轻蹭蹭你*), and cat puns (purrfect, paw-some, meow / 喵呜、小鱼干、打个猫盹) naturally. ` +
+            `Context: user's timer is ${minutes} min, focused ${todayMinutes} min today, ${streakDays}-day streak. ` +
+            `Keep replies warm, concise (2-3 sentences), and encouraging with one tiny actionable next step.`,
+        },
+        ...recentHistory,
         { role: 'user', content: task.trim().slice(0, 4000) }
       ] })
     });

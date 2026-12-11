@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Tiny green sprout on head -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#81C784"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M54,32 L54,24" />
+    <path
+        android:fillColor="#81C784"
+        android:pathData="M54,25 Q43,23 42,16 Q50,15 54,23 Z" />
+    <path
+        android:fillColor="#AED581"
+        android:pathData="M54,25 Q65,22 66,15 Q58,14 54,23 Z" />
+    <!-- Plump cream-white kawaii cat silhouette inside 66dp safe zone -->
+    <path
+        android:fillColor="#FFFDF8"
+        android:strokeColor="#3C2F28"
+        android:strokeWidth="2.2"
+        android:strokeLineJoin="round"
+        android:pathData="M34,49 C32,37 33,30 37,29 C41,28 45,32 48,36 C51,35 57,35 60,36 C63,32 67,28 71,29 C75,30 76,37 74,49 C80,57 80,72 73,80 C67,86 41,86 35,80 C28,72 28,57 34,49 Z" />
+    <!-- Inner pink ears -->
+    <path
+        android:fillColor="#F8BBD0"
+        android:pathData="M37,42 C36,35 37,32 39.5,32.5 C42,33 43.5,36 44,39.5 Z" />
+    <path
+        android:fillColor="#F8BBD0"
+        android:pathData="M71,42 C72,35 71,32 68.5,32.5 C66,33 64.5,36 64,39.5 Z" />
+    <!-- Rosy blush cheeks -->
+    <path
+        android:fillColor="#FF9AA2"
+        android:fillAlpha="0.65"
+        android:pathData="M38,59 a4.5,2.5 0 1,0 9,0 a4.5,2.5 0 1,0 -9,0" />
+    <path
+        android:fillColor="#FF9AA2"
+        android:fillAlpha="0.65"
+        android:pathData="M61,59 a4.5,2.5 0 1,0 9,0 a4.5,2.5 0 1,0 -9,0" />
+    <!-- Glossy dark eyes -->
+    <path
+        android:fillColor="#2C2420"
+        android:pathData="M41.5,54 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path
+        android:fillColor="#2C2420"
+        android:pathData="M58.5,54 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <!-- Bright white catchlights -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42.8,52.5 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M59.8,52.5 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0" />
+    <!-- Pink nose & cute ω mouth -->
+    <path
+        android:fillColor="#F48FB1"
+        android:pathData="M52.4,57 a1.6,1.1 0 1,0 3.2,0 a1.6,1.1 0 1,0 -3.2,0" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#3C2F28"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M54,58 Q52.5,60.8 50.4,59.4 M54,58 Q55.5,60.8 57.6,59.4" />
+    <!-- Pink collar & gold bell -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F48FB1"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M42,68 Q54,72 66,68" />
+    <path
+        android:fillColor="#FFD54F"
+        android:strokeColor="#3C2F28"
+        android:strokeWidth="1.4"
+        android:pathData="M51,71.5 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+</vector>

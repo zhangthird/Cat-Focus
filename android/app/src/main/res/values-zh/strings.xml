@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">喵咕时钟</string>
+    <string name="title_activity_main">喵咕时钟</string>
+    <string name="widget_name">喵咕喝水与专注</string>
+</resources>

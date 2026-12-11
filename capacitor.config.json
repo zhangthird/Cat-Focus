@@ -1,0 +1,12 @@
+{
+  "appId": "com.catfocus.app",
+  "appName": "Cat Focus",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#1B1F2E"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
