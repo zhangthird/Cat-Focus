@@ -1760,7 +1760,7 @@ export default function App() {
                 style={{ minHeight: 0, overflowY: "auto", WebkitOverflowScrolling: "touch" }}
               >
                 {modal === "sound" && (
-                  <div className={"space-y-4 font-hand"}>
+                  <div className={"font-hand"} style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
                     <p className={"text-sm opacity-75 text-center"}>
                       {language === "zh"
                         ? "离线合成的温柔环境音，可自由叠加混音，陪你静心专注~"
@@ -2222,8 +2222,8 @@ export default function App() {
                   </div>
                 )}
                 {modal === "stats" && (
-                  <div className={"space-y-4 text-center"}>
-                    <div className={"cf-glass-card p-5"}>
+                  <div className={"text-center"} style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                    <div className={"cf-glass-card"} style={{ padding: "18px" }}>
                       <div className={"text-xs opacity-70 mb-1 font-hand"}>
                         {text.totalFocus}
                       </div>
@@ -2232,8 +2232,8 @@ export default function App() {
                         <span className={"text-base font-normal opacity-75"}>{text.minutes}</span>
                       </div>
                     </div>
-                    <div className={"grid grid-cols-2 gap-3"}>
-                      <div className={"cf-glass-card p-3.5"}>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px" }}>
+                      <div className={"cf-glass-card"} style={{ padding: "14px" }}>
                         <div className={"text-2xl font-bold font-hand"}>
                           {todayMinutes}{" "}
                           <span className={"text-sm font-normal opacity-75"}>{text.minutes}</span>
@@ -2242,7 +2242,7 @@ export default function App() {
                           {language === "zh" ? "今日专注" : "Today"}
                         </div>
                       </div>
-                      <div className={"cf-glass-card p-3.5"}>
+                      <div className={"cf-glass-card"} style={{ padding: "14px" }}>
                         <div className={"text-2xl font-bold font-hand"}>
                           {`🔥 ${streakDays}`}
                         </div>
@@ -2251,8 +2251,8 @@ export default function App() {
                         </div>
                       </div>
                     </div>
-                    <div className={"grid grid-cols-2 gap-3"}>
-                      <div className={"cf-glass-card p-3.5"}>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px" }}>
+                      <div className={"cf-glass-card"} style={{ padding: "14px" }}>
                         <div className={"text-2xl font-bold font-hand"}>
                           {`💧 ${todayWater}ml`}
                         </div>
@@ -2260,7 +2260,7 @@ export default function App() {
                           {language === "zh" ? `今日喝水 (${waterPct}%)` : `Water (${waterPct}%)`}
                         </div>
                       </div>
-                      <div className={"cf-glass-card p-3.5"}>
+                      <div className={"cf-glass-card"} style={{ padding: "14px" }}>
                         <div className={"text-2xl font-bold font-hand"}>
                           {`🐈 ${owned.cats.length}/${catalog.cats.length}`}
                         </div>
@@ -2269,7 +2269,7 @@ export default function App() {
                         </div>
                       </div>
                     </div>
-                    <div className={"cf-glass-card p-4"}>
+                    <div className={"cf-glass-card"} style={{ padding: "16px" }}>
                       <div
                         className={
                           "text-sm opacity-70 mb-3 font-hand text-left"
@@ -2322,7 +2322,7 @@ export default function App() {
                   </div>
                 )}
                 {modal === "collect" && (
-                  <div className={"space-y-4"}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
                     <div
                       className={"cf-glass-card flex items-center justify-between font-hand text-base"}
                       style={{ padding: "11px 16px" }}
@@ -2438,7 +2438,7 @@ export default function App() {
                   </div>
                 )}
                 {modal === "settings" && (
-                  <div className={"space-y-4 font-hand"}>
+                  <div className={"font-hand"} style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
                     {/* Clean 3-tab native segmented control */}
                     <div
                       style={{
@@ -2478,7 +2478,7 @@ export default function App() {
                     </div>
 
                     {settingsTab === "general" && (
-                      <div className={"space-y-4"}>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
                         <div className={"cf-glass-card"} style={{ padding: "14px" }}>
                           <div className={"text-xs opacity-70 mb-3"}>
                             {text.theme}
@@ -2585,7 +2585,7 @@ export default function App() {
                     )}
 
                     {settingsTab === "focus" && (
-                      <div className={"flex flex-col gap-2.5"}>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                         {[
                           {
                             on: soundEnabled,
@@ -2669,7 +2669,7 @@ export default function App() {
                     )}
 
                     {settingsTab === "ai" && (
-                      <div className={"space-y-4"}>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
                         <ApiSettings
                           config={apiConfig}
                           setConfig={setApiConfig}
@@ -2781,7 +2781,7 @@ export default function App() {
                   </div>
                 )}
                 {modal === "shop" && (
-                  <div className={"space-y-4"}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
                     <div
                       className={"cf-glass-card flex items-center justify-between font-hand text-base"}
                       style={{ padding: "11px 16px" }}
