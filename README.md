@@ -2,11 +2,11 @@
 
 一间可以安静做事的猫咪小屋。点靶心，从五分钟开始。想起别的事，记在窗边的便利贴上。需要离开时，在暂停的计时器下留一句「回来从哪里继续」。
 
-**[下载 Android 安装包 · v4.5.0](https://github.com/zhangthird/PurrSip/releases/download/v4.5.0/PurrSip-v4.5.0.apk)**　·　[版本记录](https://github.com/zhangthird/PurrSip/releases)
+**4.5.0 在部分 Android 设备上点开始会闪退，暂缓安装。已安装的用户请保留数据，等待修复版覆盖升级。**
 
 ## 首次安装和升级
 
-首次使用请下载 `PurrSip-v4.5.0.apk`。本仓库仅分发 Android 安装包。GitHub 自动附带的 ZIP 和 tar.gz 包含本页说明，不用于安装。
+本仓库仅分发 Android 安装包。GitHub 自动附带的 ZIP 和 tar.gz 包含本页说明，不用于安装。
 
 **已安装 4.4.x 调试版的用户请先备份，暂时不要卸载。** 4.5.0 起使用独立发行证书，与原调试签名不同。
 
