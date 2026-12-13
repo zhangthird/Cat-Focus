@@ -2,7 +2,7 @@
 
 一间可以安静做事的猫咪小屋。点靶心，从五分钟开始。想起别的事，记在窗边的便利贴上。需要离开时，在暂停的计时器下留一句「回来从哪里继续」。
 
-**[下载 Android 安装包 · v4.5.0](https://github.com/zhangthird/Cat-Focus/releases/download/v4.5.0/PurrSip-v4.5.0.apk)**　·　[版本记录](https://github.com/zhangthird/Cat-Focus/releases)
+**[下载 Android 安装包 · v4.5.0](https://github.com/zhangthird/PurrSip/releases/download/v4.5.0/PurrSip-v4.5.0.apk)**　·　[版本记录](https://github.com/zhangthird/PurrSip/releases)
 
 ## 首次安装和升级
 
