@@ -1,10 +1,12 @@
-# 喵咕时钟 · PurrSip
+# 喵咕 · PurrNest
 
 一间可以安静做事的猫咪小屋。点靶心，从五分钟开始。想起别的事，记在窗边的便利贴上。需要离开时，在暂停的计时器下留一句「回来从哪里继续」。
 
-**[下载 Android 公开测试版 · v4.5.1](https://github.com/zhangthird/PurrSip/releases/download/v4.5.1/PurrSip-v4.5.1.apk)**　·　[测试说明](https://github.com/zhangthird/PurrSip/releases/tag/v4.5.1)
+**[下载 Android 公开测试版 · v4.5.4](https://github.com/zhangthird/PurrNest/releases/download/v4.5.4/PurrNest-v4.5.4.apk)**　·　[测试说明](https://github.com/zhangthird/PurrNest/releases/tag/v4.5.4)
 
-喵咕时钟目前处于公开测试阶段。安装时请选择 APK 文件。GitHub 自动附带的 ZIP 和 tar.gz 只包含仓库说明。
+喵咕目前处于公开测试阶段。安装时请选择 APK 文件。GitHub 自动附带的 ZIP 和 tar.gz 只包含仓库说明。
+
+**从旧版迁移**　PurrNest 4.5.3 可直接更新。旧版 PurrSip 和喵咕使用不同包名，请先在旧应用导出备份，在新应用导入并核对记录，再决定是否卸载旧应用。
 
 ## 在小屋里
 
@@ -15,9 +17,9 @@
 
 ## 文件校验
 
-包名为 `com.catfocus.app`，本次版本号为 `22601`。
+包名为 `com.purrnest.app`，本次版本号为 `22604`。
 
 | SHA-256 | 校验值 |
 | --- | --- |
-| APK | `17c08ac37f5896bc0e1a8077986599ab0aef78f34c37b9be10f3ef41dc8143c3` |
+| APK | `82e0b19603b6a816172c4624b8c3e960365cbe143cd1680843b3747077f2fbbd` |
 | 签名证书 | `4b72f6c9eaa994319032518c4d3f69f43a3e1c57726e32a24483ad5edaa3d019` |
